@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIGTOE | Premium Jigsaw Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>JIG<span class="highlight">TOE</span></h1>
+            <p>Race against time to restore the image.</p>
+        </header>
+
+        <div class="game-ui">
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="label">Time Remaining</span>
+                    <span class="value" id="timer">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Difficulty</span>
+                    <select id="difficulty-select">
+                        <option value="easy">Easy (3x3) - 60s</option>
+                        <option value="medium" selected>Medium (4x4) - 120s</option>
+                        <option value="hard">Hard (5x5) - 180s</option>
+                    </select>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Custom Image</span>
+                    <label for="image-upload" class="upload-btn">
+                        Upload Photo
+                        <input type="file" id="image-upload" accept="image/*">
+                    </label>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <div id="puzzle-container" class="puzzle-board">
+                    <!-- Puzzle pieces will be generated here -->
+                    <div class="start-overlay" id="start-overlay">
+                        <button id="start-btn" class="primary-btn">Start Challenge</button>
+                    </div>
+                </div>
+                <div id="reference-image" class="reference-preview">
+                    <span>Reference</span>
+                    <img src="" alt="Reference" id="ref-img">
+                </div>
+            </div>
+        </div>
+
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="modal-title">Time's Up!</h2>
+                <p id="modal-message">You ran out of time.</p>
+                <button id="restart-btn" class="primary-btn">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
